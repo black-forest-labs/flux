@@ -46,47 +46,34 @@ def parse_prompt(options: SamplingOptions) -> SamplingOptions | None:
     )
 
     while (prompt := input(user_question)).startswith("/"):
-        if prompt.startswith("/w"):
-            if prompt.count(" ") != 1:
+        if prompt.startswith(("/w", "/h", "/g", "/s", "/n")):
+            try:
+                command, value = prompt.split()
+                if command == "/w":
+                    options.width = 16 * (int(value) // 16)
+                elif command == "/h":
+                    options.height = 16 * (int(value) // 16)
+                elif command == "/g":
+                    options.guidance = float(value)
+                    print(f"Setting guidance to {options.guidance}")
+                    continue
+                elif command == "/s":
+                    options.seed = int(value)
+                    print(f"Setting seed to {options.seed}")
+                    continue
+                elif command == "/n":
+                    options.num_steps = int(value)
+                    print(f"Setting number of steps to {options.num_steps}")
+                    continue
+                else:
+                    raise ValueError
+            except ValueError:
                 print(f"Got invalid command '{prompt}'\n{usage}")
                 continue
-            _, width = prompt.split()
-            options.width = 16 * (int(width) // 16)
             print(
                 f"Setting resolution to {options.width} x {options.height} "
                 f"({options.height * options.width / 1e6:.2f}MP)"
             )
-        elif prompt.startswith("/h"):
-            if prompt.count(" ") != 1:
-                print(f"Got invalid command '{prompt}'\n{usage}")
-                continue
-            _, height = prompt.split()
-            options.height = 16 * (int(height) // 16)
-            print(
-                f"Setting resolution to {options.width} x {options.height} "
-                f"({options.height * options.width / 1e6:.2f}MP)"
-            )
-        elif prompt.startswith("/g"):
-            if prompt.count(" ") != 1:
-                print(f"Got invalid command '{prompt}'\n{usage}")
-                continue
-            _, guidance = prompt.split()
-            options.guidance = float(guidance)
-            print(f"Setting guidance to {options.guidance}")
-        elif prompt.startswith("/s"):
-            if prompt.count(" ") != 1:
-                print(f"Got invalid command '{prompt}'\n{usage}")
-                continue
-            _, seed = prompt.split()
-            options.seed = int(seed)
-            print(f"Setting seed to {options.seed}")
-        elif prompt.startswith("/n"):
-            if prompt.count(" ") != 1:
-                print(f"Got invalid command '{prompt}'\n{usage}")
-                continue
-            _, steps = prompt.split()
-            options.num_steps = int(steps)
-            print(f"Setting number of steps to {options.num_steps}")
         elif prompt.startswith("/q"):
             print("Quitting")
             return None
