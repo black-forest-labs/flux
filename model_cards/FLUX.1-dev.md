@@ -8,7 +8,7 @@ For more information, please read our [blog post](https://blackforestlabs.ai/ann
 2. Competitive prompt following, matching the performance of closed source alternatives.
 3. Trained using guidance distillation, making `FLUX.1 [dev]` more efficient.
 4. Open weights to drive new scientific research, and empower artists to develop innovative workflows.
-5. Generated outputs can be used for personal, scientific, and commercial purposes, as described in the [flux-1-dev-non-commercial-license](./licence.md).
+5. Generated outputs can be used for personal, scientific, and commercial purposes, as described in the [flux-1-dev-non-commercial-license](../model_licenses/LICENSE-FLUX1-dev).
 
 # Usage
 We provide a reference implementation of `FLUX.1 [dev]`, as well as sampling code, in a dedicated [github repository](https://github.com/black-forest-labs/flux).
